@@ -10,12 +10,13 @@
 
 ```text
 .
-├── firmware/                          # 一、底层单片机程序（STM32F4 / Keil MDK）
-│   ├── README.md                      # 底层安全逻辑、按键切换与编译烧录说明
+├── firmware/                          # 一、底层单片机程序（STM32F4 / Keil MDK），详见 firmware/README.md
+│   ├── README.md                      # 底层源码详解、安全逻辑、按键切换与编译烧录说明
 │   ├── CONFIGURATION_REQUIRED.md      # 编译与上电前必读配置
 │   ├── USER/ ...                      # Keil 工程源码（编译目标：Diff_Car）
 │   └── release/                       # 已验证的可直接烧录 .hex 固件
-└── snow_robot_ws/                           # 二、上层 ROS 2 Humble 基础工作空间
+└── snow_robot_ws/                     # 二、上层 ROS 2 Humble 基础工作空间，详见 snow_robot_ws/README.md
+    ├── README.md                      # 上层各功能包与核心源码文件逐一导读
     ├── config/udev/                   # 串口固定设备别名规则（99-snow-robot.rules）
     ├── docs/                          # 环境安装、硬件联调、雷达与 RTK 接入指南
     ├── scripts/                       # 依赖安装、udev 安装与一键编译脚本
@@ -47,13 +48,13 @@
 
 ### 2. 编译与烧录
 - **直接烧录**：若无需修改底层逻辑，可直接使用 `firmware/release/` 下已验证的 `.hex` 固件，通过 FlyMcu 等串口工具烧录。
-- **源码编译**：使用 Keil MDK 打开 `firmware/USER/WHEELTEC.uvprojx`，选择目标 `Diff_Car` 编译（验证工具链：ARM Compiler 5.06 update 7）。编译前请先阅读 `firmware/CONFIGURATION_REQUIRED.md`。
+- **源码编译**：使用 Keil MDK 打开 `firmware/USER/WHEELTEC.uvprojx`，选择目标 `Diff_Car` 编译（验证工具链：ARM Compiler 5.06 update 7）。编译前请先阅读 `firmware/CONFIGURATION_REQUIRED.md`；底层各 `.c/.h` 核心源码与二次开发修改入口详见 [`firmware/README.md`](firmware/README.md)。
 
 ---
 
 ## 第二部分：上层 ROS 2 程序（`snow_robot_ws/`）
 
-运行环境：**Ubuntu 22.04 + ROS 2 Humble**。
+运行环境：**Ubuntu 22.04 + ROS 2 Humble**（各 ROS 2 功能包与核心源码文件的逐一解释详见 [`snow_robot_ws/README.md`](snow_robot_ws/README.md)）。
 
 ### 1. 环境安装与编译
 ```bash
