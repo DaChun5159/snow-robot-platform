@@ -1,45 +1,41 @@
-# Snow Robot Base Firmware
+# 履带扫雪机器人底层控制固件（STM32F4）
 
-STM32F4 lower-controller firmware for the tracked snow-removal robot.
+本目录为履带扫雪机器人的 STM32F4 底层控制单片机固件工程（Keil MDK）。
 
-## Active build target
+## 一、编译目标与硬件配置
 
-- Keil target: `Diff_Car`
-- Motion model: two-track differential/skid steering
-- Motor driver: KYDAS4860-2E, general extended-frame CAN protocol
-- CAN bitrate in firmware: 500 kbit/s
-- Driver address in firmware: 1
+- **Keil 工程文件**：`USER/WHEELTEC.uvprojx`
+- **有效编译目标**：`Diff_Car`
+- **运动学模型**：双侧履带差速转向
+- **电机驱动器**：KYDAS4860-2E（通用扩展帧 CAN 协议）
+- **CAN 波特率**：`500 kbit/s`（驱动器地址：`1`）
+- **上位机串口**：`115200 bit/s`
 
-## Control behavior
+## 二、控制权限与安全逻辑
 
-1. Power-on leaves the KYDAS driver under the directly-wired C7 RC receiver.
-2. Pressing START on the PS2 controller requests STM32 CAN takeover.
-3. During CAN takeover, all speed frames pass the emergency-stop, software-stop,
-   voltage and CAN-health gate before transmission.
-4. Pressing START again, or losing the USB PS2 connection, sends one zero-speed
-   frame and then stops CAN traffic so the driver can return to RC control.
-5. ROS/serial commands time out after 500 ms. The C7 RC path is unaffected.
+1. 上电后，KYDAS 驱动器默认由直连的 **C7 航模遥控接收机** 直接控制。
+2. 按下 PS2 手柄 **START** 键请求 STM32 CAN 接管。
+3. CAN 接管期间，所有速度帧在发送前均需通过急停、软件停机、电压检测与 CAN 链路健康门控。
+4. 再次按下 **START** 键或断开 USB PS2 连接时，固件发送一帧零速指令并停止 CAN 通信，使驱动器平稳退回 C7 航模遥控控制。
+5. 上位机 ROS/串口指令超过 **500 ms** 未刷新将自动超时停车；C7 航模遥控通道不受串口超时影响。
 
-Configure the C7 receiver's fail-safe outputs to neutral on both drive channels.
+> 请确保 C7 遥控接收机双通道失控保护（Fail-safe）已配置为中位零速输出。
 
-## Safety changes in this copy
+## 三、本版本安全加固说明
 
-- Moved CAN speed transmission behind `Turn_Off()`.
-- Added a 300 ms CAN-feedback watchdog and TX-mailbox failure counter.
-- Rejected stale wheel-speed feedback when CAN is inactive or timed out.
-- Separated USART1 and USART3 frame parser state.
-- Removed periodic blocking delays from CAN speed transmission.
-- Rejects unimplemented ADC vehicle profiles 6-8 and prevents zero-parameter arithmetic.
-- Removed boot-time CAN enable on the V1.0 hardware path.
-- Corrected voltage warnings and APP power indication for the regulated 12 V auxiliary rail.
+- 将 CAN 速度发送逻辑置于 `Turn_Off()` 安全门控之后；
+- 新增 `300 ms` CAN 反馈看门狗与发送邮箱失败计数；
+- CAN 未激活或超时期间自动拒收过期轮速反馈；
+- 独立隔离 `USART1` 与 `USART3` 串口帧解析状态机；
+- 移除 CAN 速度发送路径中的周期性阻塞延时；
+- 拦截未实现的 ADC 车型配置（6–8）并防止零参数运算；
+- 移除 V1.0 硬件路径上的上电自动使能 CAN 行为；
+- 修正 12 V 辅助供电轨的欠压告警与电源指示逻辑。
 
-## Build and release
+## 四、编译与发布固件
 
-Open `USER/WHEELTEC.uvprojx` in Keil MDK and select `Diff_Car`. The clean copy was verified with ARM Compiler 5.06 update 7. Build artifacts
-belong in `OBJ/` and must not be committed. Put reviewed release binaries in
-`release/` together with their build date and SHA-256 checksum.
+- 使用 Keil MDK 打开 `USER/WHEELTEC.uvprojx`，选中目标 `Diff_Car` 进行编译（已基于 ARM Compiler 5.06 update 7 验证）。
+- 编译中间文件位于 `OBJ/` 目录，已通过 `.gitignore` 忽略。
+- `release/` 目录存放已核验的可直接烧录 `.hex` 固件（注：`release/legacy/Diff_Car_2025-12-17_unmodified.hex` 为早期未加固原始固件，不包含上述安全改进）。
 
-`release/legacy/Diff_Car_2025-12-17_unmodified.hex` is the original binary and
-does **not** include the changes in this source tree.
-
-See `CONFIGURATION_REQUIRED.md` before compiling or moving the vehicle.
+编译或上电移动车辆前，请先阅读同目录下的 `CONFIGURATION_REQUIRED.md`。
