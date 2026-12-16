@@ -2,12 +2,20 @@
 
 本仓库为课题组履带扫雪机器人的**通用软硬件基础平台代码**，分为**底层单片机固件**与**上层 ROS 2 Humble 驱动及基础控制**两大部分。课题组同学拉取本仓库后，即可完成底盘上电联调、传感器接入、速度指令下发以及后续的建图、定位、导航与感知二次开发。
 
+<p align="center">
+  <img src="docs/images/robot_front_clean.jpg" width="48%" alt="履带扫雪机器人整车外观" />
+  <img src="docs/images/robot_top_clean.jpg" width="48%" alt="传感器与上层硬件布局" />
+</p>
+
 ---
 
 ## 仓库目录总览
 
 ```text
 .
+├── docs/                              # 硬件资料与实车图片
+│   ├── images/                        # 实车外观与传感器布局照片
+│   └── manuals/                       # 驱动器、IMU 与遥控器原厂手册
 ├── firmware/                          # 一、底层单片机程序（STM32F4 / Keil MDK），详见 firmware/README.md
 │   ├── README.md                      # 底层源码详解、安全逻辑、按键切换与编译烧录说明
 │   ├── CONFIGURATION_REQUIRED.md      # 编译与上电前必读配置
@@ -183,3 +191,13 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 - **固定参数直线航向保持**（额外加 `start_heading_hold_controller:=true`）：启动 `heading_hold_controller_node`，订阅 `/cmd_vel_heading_target`，结合 IMU 航向锁定执行直线保持（注意：定角转向与直线航向保持二者不可同时开启）。
 
 更多硬件接线、串口固定别名、雷达网络配置与 RTK 联调细节，请查阅 `snow_robot_ws/docs/` 下的对应文档。
+
+---
+
+## 硬件原厂手册（`docs/manuals/`）
+
+| 硬件模块 | 手册文件 |
+| :--- | :--- |
+| 双路直流伺服驱动器（KYDAS4860-2E） | [`KYDAS4860-2E使用手册（V2.3）.pdf`](docs/manuals/KYDAS4860-2E使用手册（V2.3）.pdf) |
+| 六轴惯性测量单元（LPMS-IG1） | [`LpmsIG1UserManual.pdf`](docs/manuals/LpmsIG1UserManual.pdf) |
+| 航模遥控器（迷你 C7） | [`迷你C7说明书（中文）.pdf`](docs/manuals/迷你C7说明书（中文）.pdf) |
