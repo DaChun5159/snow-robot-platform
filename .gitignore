@@ -1,0 +1,44 @@
+# ROS 2 build artifacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+*.bag
+*.db3
+*.mcap
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Keil MDK / STM32 build artifacts
+firmware/OBJ/
+firmware/USER/Listings/
+firmware/USER/Objects/
+*.uvguix.*
+*.build_log.htm
+*.dep
+*.d
+*.o
+*.crf
+*.axf
+*.lnp
+*.map
+*.htm
+*.sct
+*.bak
+
+# IDE & OS
+.vscode/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Credentials / local env
+*.env
+.env
+*secret*
+*credential*

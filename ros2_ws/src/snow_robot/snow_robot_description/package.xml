@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>snow_robot_description</name>
+  <version>0.1.0</version>
+  <description>URDF model and sensor frames for the tracked snow robot.</description>
+  <maintainer email="maintainer@example.com">snow_robot maintainers</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <test_depend>ament_cmake_pytest</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

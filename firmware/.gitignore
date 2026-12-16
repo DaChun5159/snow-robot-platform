@@ -1,0 +1,23 @@
+# Keil build output
+OBJ/
+*.o
+*.d
+*.crf
+*.axf
+*.map
+*.lnp
+*.sct
+*.htm
+
+# Per-user IDE state and editor files
+*.uvguix.*
+.vscode/
+
+# Backup files
+*.orig
+*~
+
+# Root copies produced by Keil post-build
+/*.hex
+/*.bin
+*.log

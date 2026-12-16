@@ -1,0 +1,27 @@
+gnss_reference_node:
+  ros__parameters:
+    # Direction signs verified by forward/reverse and left/right runs on 2026-10-26.
+    # This flag verifies mounting direction, not GNSS absolute accuracy.
+    mounting_verified: true
+    reverse_baseline: false
+    heading_offset_rad: 0.0
+    world_frame: gnss_enu
+    base_frame: base_footprint
+    main_mount_frame: gnss_main_mount
+    aux_mount_frame: gnss_aux_mount
+    max_pair_dt_s: 0.075
+    max_sample_age_s: 1.0
+    max_differential_age_s: 5.0
+    # Screening limits only; not an accuracy specification or calibration.
+    baseline_tolerance_m: 0.05
+    max_baseline_pitch_deg: 5.0
+
+    # Joint amplitude check. Sign 0 remains conservative until a height-step test.
+    use_imu_pitch_screen: true
+    max_imu_tilt_deg: 5.0
+    max_imu_pair_dt_s: 0.075
+    pitch_sigma_multiplier: 3.0
+    pitch_mount_tolerance_deg: 1.0
+    max_pitch_std_deg: 3.0
+    max_pitch_residual_deg: 10.0
+    baseline_pitch_sign: 0

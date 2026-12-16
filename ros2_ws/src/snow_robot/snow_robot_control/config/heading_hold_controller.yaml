@@ -1,0 +1,16 @@
+heading_hold_controller_node:
+  ros__parameters:
+    target_topic: /cmd_vel_heading_target
+    output_topic: /cmd_vel_target
+    imu_topic: /imu/data
+    control_rate: 50.0
+    command_timeout: 0.50
+    imu_timeout: 0.20
+    heading_kp: 1.20
+    yaw_rate_damping: 0.15
+    heading_deadband: 0.0087266463
+    max_yaw_rate_correction: 0.08
+    max_correction_acceleration: 0.30
+    max_linear_x: 0.30
+    min_linear_speed: 0.005
+    angular_input_tolerance: 0.005

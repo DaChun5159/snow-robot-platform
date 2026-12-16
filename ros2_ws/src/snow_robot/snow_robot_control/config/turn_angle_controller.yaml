@@ -1,0 +1,16 @@
+turn_angle_controller_node:
+  ros__parameters:
+    angle_target_topic: /turn_angle_target
+    rate_target_topic: /cmd_vel_target
+    imu_topic: /imu/data
+    control_rate: 50.0
+    angle_kp: 1.5
+    max_yaw_rate: 0.10
+    min_yaw_rate: 0.025
+    angle_tolerance: 0.0087266463
+    rate_tolerance: 0.01
+    settle_time: 0.30
+    imu_timeout: 0.20
+    max_duration: 30.0
+    max_target_angle: 3.1415926536
+    zero_hold_time: 0.60

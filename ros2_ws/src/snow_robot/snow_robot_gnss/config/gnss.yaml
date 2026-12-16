@@ -1,0 +1,15 @@
+gnss_node:
+  ros__parameters:
+    port: /dev/serial/by-id/usb-AirM2M_AirM2M_Compo_000000000001-if06
+    baudrate: 115200
+    output_rate_hz: 10.0
+    # Selective current-port logs; incoming corrections and CORS are unchanged.
+    output_profile: minimal
+    antenna_frame: gnss_antenna
+    baseline_frame: gnss_baseline
+    publish_raw: false
+    stale_timeout_s: 2.5
+    reconnect_delay_s: 2.0
+    data_timeout_s: 5.0
+    # Verified against this receiver's RMC UTC and native GPS timestamps.
+    gps_utc_leap_seconds: 18

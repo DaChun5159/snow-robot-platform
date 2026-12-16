@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>openzen_driver</name>
+  <version>1.0.0</version>
+  <description>ROS 2 driver for LP-Research OpenZen IMUs, ported for the tracked snow robot.</description>
+  <maintainer email="robot@example.invalid">Snow Robot Project</maintainer>
+  <license>MIT</license>
+  <license>Boost Software License</license>
+  <license>LGPL-3.0-only</license>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

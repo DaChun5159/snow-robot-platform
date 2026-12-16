@@ -1,0 +1,11 @@
+# Stable device names for the snow robot hardware.
+# Base controller: WCH USB serial, serial number 0002.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", ATTRS{serial}=="0002", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="snow_robot_base", GROUP="dialout", MODE="0660"
+
+# IMU: LPMS-IG1-RS232 through its CP2102 USB interface.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="IG1232000240038", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="snow_robot_imu", GROUP="dialout", MODE="0660"
+
+# RTK/4G board manages cellular access itself; Linux must not probe its ports.
+# Exact USB model + serial match, leaving other modems and Wi-Fi untouched.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="19d1", ATTRS{idProduct}=="0001", ATTRS{serial}=="000000000001", ENV{ID_MM_DEVICE_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="19d1", ATTRS{idProduct}=="0001", ATTRS{serial}=="000000000001", ENV{ID_USB_INTERFACE_NUM}=="06", SYMLINK+="snow_robot_gnss", GROUP="dialout", MODE="0660"

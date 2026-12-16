@@ -1,0 +1,16 @@
+yaw_rate_controller_node:
+  ros__parameters:
+    target_topic: /cmd_vel_target
+    output_topic: /cmd_vel
+    imu_topic: /imu/data
+    control_rate: 50.0
+    command_timeout: 0.5
+    imu_timeout: 0.2
+    feedforward_gain: 1.2
+    kp: 0.8
+    ki: 0.15
+    integral_limit: 0.20
+    max_target_rate: 0.30
+    max_angular_output: 0.35
+    max_angular_acceleration: 0.50
+    max_linear_x: 0.30

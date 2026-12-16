@@ -1,0 +1,16 @@
+/**:
+  ros__parameters:
+    sensor_name: "devicefile:/dev/snow_robot_imu"
+    sensor_interface: "LinuxDevice"
+    baudrate: 921600
+    frame_id: "imu_link"
+    frame_id_gnss: "gnss_link"
+    openzen_verbose: false
+    discovery_timeout_sec: 10.0
+
+    # Conservative runtime values. The 2026-09-20 stationary variances are
+    # much smaller, but these values remain until tracked-vehicle vibration and
+    # dynamic turns are characterized; see docs/VALIDATION.md.
+    orientation_covariance_diagonal: [0.0025, 0.0025, 0.0009]
+    angular_velocity_covariance_diagonal: [0.0004, 0.0004, 0.0001]
+    linear_acceleration_covariance_diagonal: [0.01, 0.01, 0.01]
