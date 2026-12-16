@@ -15,7 +15,7 @@
 │   ├── CONFIGURATION_REQUIRED.md      # 编译与上电前必读配置
 │   ├── USER/ ...                      # Keil 工程源码（编译目标：Diff_Car）
 │   └── release/                       # 已验证的可直接烧录 .hex 固件
-└── ros2_ws/                           # 二、上层 ROS 2 Humble 基础工作空间
+└── snow_robot_ws/                           # 二、上层 ROS 2 Humble 基础工作空间
     ├── config/udev/                   # 串口固定设备别名规则（99-snow-robot.rules）
     ├── docs/                          # 环境安装、硬件联调、雷达与 RTK 接入指南
     ├── scripts/                       # 依赖安装、udev 安装与一键编译脚本
@@ -51,13 +51,13 @@
 
 ---
 
-## 第二部分：上层 ROS 2 程序（`ros2_ws/`）
+## 第二部分：上层 ROS 2 程序（`snow_robot_ws/`）
 
 运行环境：**Ubuntu 22.04 + ROS 2 Humble**。
 
 ### 1. 环境安装与编译
 ```bash
-cd ros2_ws
+cd snow_robot_ws
 bash scripts/install_dependencies.sh
 sudo bash scripts/install_udev_rules.sh
 bash scripts/build.sh
@@ -128,18 +128,18 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 - **① 更换 IMU**：
   1. 在 `system.launch.py` 中传 `start_imu:=false` 关闭原 `openzen_driver`；
   2. 启动新 IMU 驱动，将输出话题重映射至 `/imu/data`、`frame_id` 设为 `imu_link`；
-  3. 在 `ros2_ws/src/snow_robot/snow_robot_description/urdf/snow_robot.urdf` 中更新 `imu_joint` 的安装外参（当前为 `xyz="-0.255 0 0.332"`）；
-  4. 如走 USB 串口，在 `ros2_ws/config/udev/99-snow-robot.rules` 中更新 `snow_robot_imu` 的 `idVendor / idProduct / serial`。
+  3. 在 `snow_robot_ws/src/snow_robot/snow_robot_description/urdf/snow_robot.urdf` 中更新 `imu_joint` 的安装外参（当前为 `xyz="-0.255 0 0.332"`）；
+  4. 如走 USB 串口，在 `snow_robot_ws/config/udev/99-snow-robot.rules` 中更新 `snow_robot_imu` 的 `idVendor / idProduct / serial`。
 
 - **② 更换激光雷达**：
   1. 在 `system.launch.py` 中传 `start_lidar:=false` 关闭原 `rslidar_sdk`；
   2. 启动新雷达驱动，将点云 `frame_id` 设为 `lidar_link`；
   3. 在 `snow_robot.urdf` 中更新 `lidar_joint` 外参（当前为 `xyz="0.02 0 0.885"`）；
-  4. 若使用 RS16 仅调整网口 IP/端口，修改 `ros2_ws/src/snow_robot/snow_robot_bringup/config/rslidar_rs16.yaml` 即可。
+  4. 若使用 RS16 仅调整网口 IP/端口，修改 `snow_robot_ws/src/snow_robot/snow_robot_bringup/config/rslidar_rs16.yaml` 即可。
 
 - **③ 新增相机（如 RealSense / ZED / USB 相机）**：
   1. 在 `snow_robot.urdf` 中以 `base_link` 为父坐标系，新增 `camera_joint` 与 `camera_link`（填写实测安装位置 `xyz` 与姿态 `rpy`），`robot_state_publisher` 会自动广播静态 TF；
-  2. 将相机驱动包放入 `ros2_ws/src/third_party/` 或单独启动，保证相机图像/点云话题的 `frame_id` 与 URDF 中定义一致即可。
+  2. 将相机驱动包放入 `snow_robot_ws/src/third_party/` 或单独启动，保证相机图像/点云话题的 `frame_id` 与 URDF 中定义一致即可。
 
 - **④ 接入自己的 SLAM / Nav2 / 路径跟踪算法**：
   - 建图与定位节点：直接订阅 `/odom`、`/imu/data`、`/rslidar_points`（或相机话题），并发布 `odom -> base_footprint` 或 `map -> odom` 变换；
@@ -155,4 +155,4 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 - **定角转向模式**（额外加 `start_angle_controller:=true`）：启动 `turn_angle_controller_node`，用于原位定角度转向测试。
 - **固定参数直线航向保持**（额外加 `start_heading_hold_controller:=true`）：启动 `heading_hold_controller_node`，订阅 `/cmd_vel_heading_target`，结合 IMU 航向锁定执行直线保持（注意：定角转向与直线航向保持二者不可同时开启）。
 
-更多硬件接线、串口固定别名、雷达网络配置与 RTK 联调细节，请查阅 `ros2_ws/docs/` 下的对应文档。
+更多硬件接线、串口固定别名、雷达网络配置与 RTK 联调细节，请查阅 `snow_robot_ws/docs/` 下的对应文档。
