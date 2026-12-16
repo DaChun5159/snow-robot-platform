@@ -46,7 +46,7 @@
 | :--- | :--- |
 | `snow_robot_gnss/framing.py` | NMEA 与 Unicore 混合串口数据帧切分与校验 |
 | `snow_robot_gnss/protocol.py` | 解析 GGA、UNIHEADING 等语句，提取经纬度、高程、RTK 固定解状态、基线长度与双天线航向角 |
-| `snow_robot_gnss/receiver_setup.py` | 启动时的只读语句输出请求（不修改接收机内部参数，不读取或保存 NTRIP/CORS 账号密码） |
+| `snow_robot_gnss/receiver_setup.py` | 启动时的只读语句输出请求（不修改接收机内部参数） |
 | `snow_robot_gnss/gnss_node.py` | **GNSS 驱动主节点**：发布 `/gnss/fix`（`NavSatFix`）、`/gnss/heading`（`GnssHeading`）与 `/gnss/status`（`GnssStatus`） |
 | `snow_robot_gnss/reference.py` / `reference_node.py` / `reference_sync.py` | 将经纬度与双天线航向转换到局部 ENU 平面参考系，便于作为室外轨迹可视化或评测参考 |
 | `config/gnss.yaml` / `reference.yaml` | 串口设备路径、波特率与双天线安装方向标定参数 |
@@ -70,7 +70,7 @@
 | `msg/GnssStatus.msg` | 卫星数、定位解类型（单点/浮点/固定解）与差分龄期 |
 
 ### 6. `snow_robot_control` — 可选基础运动控制包
-不涉及论文算法，提供 3 个独立的标准 IMU 闭环辅助控制节点（若上层直接发 `/cmd_vel` 可完全不启用本包）：
+提供 3 个独立的标准 IMU 闭环辅助控制节点（若上层直接发 `/cmd_vel` 可完全不启用本包）：
 
 | 文件 | 含义与核心逻辑 |
 | :--- | :--- |

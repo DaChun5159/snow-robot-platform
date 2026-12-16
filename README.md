@@ -2,8 +2,6 @@
 
 本仓库为课题组履带扫雪机器人的**通用软硬件基础平台代码**，分为**底层单片机固件**与**上层 ROS 2 Humble 驱动及基础控制**两大部分。课题组同学拉取本仓库后，即可完成底盘上电联调、传感器接入、速度指令下发以及后续的建图、定位、导航与感知二次开发。
 
-> **说明**：本仓库仅提供机器人底盘底层控制、传感器驱动与基础控制接口，不包含特定论文算法，亦不包含任何 NTRIP/CORS 账号密码。
-
 ---
 
 ## 仓库目录总览
@@ -150,7 +148,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
 ## 第四部分：可选基础控制模块（`snow_robot_control`）
 
-除直接向 `/cmd_vel` 发送速度指令外，本仓库还保留了一套不涉及论文算法的**基础 IMU 闭环辅助控制包**（`snow_robot_control`），有需要时可在 `system.launch.py` 中通过参数开启：
+除直接向 `/cmd_vel` 发送速度指令外，本仓库还提供一套**基础 IMU 闭环辅助控制包**（`snow_robot_control`），有需要时可在 `system.launch.py` 中通过参数开启：
 
 - **角速度闭环内环**（`start_control:=true`）：启动 `yaw_rate_controller_node`，订阅 `/cmd_vel_target` 与 `/imu/data`，以 100 Hz 闭环修正偏航角速度后输出至 `/cmd_vel`。
 - **定角转向模式**（额外加 `start_angle_controller:=true`）：启动 `turn_angle_controller_node`，用于原位定角度转向测试。
