@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="docs/images/robot_front_clean.jpg" width="48%" alt="履带扫雪机器人整车外观" />
-  <img src="docs/images/robot_top_clean.jpg" width="48%" alt="传感器与上层硬件布局" />
+  <img src="docs/images/snowfield_scene_rtk.jpg" width="48%" alt="室外自然积雪实车场景" />
 </p>
 
 ---
