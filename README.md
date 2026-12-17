@@ -3,8 +3,8 @@
 本仓库为课题组履带扫雪机器人的**通用软硬件基础平台代码**，分为**底层单片机固件**与**上层 ROS 2 Humble 驱动及基础控制**两大部分。课题组同学拉取本仓库后，即可完成底盘上电联调、传感器接入、速度指令下发以及后续的建图、定位、导航与感知二次开发。
 
 <p align="center">
-  <img src="docs/images/robot_front_clean.jpg" width="48%" alt="履带扫雪机器人整车外观" />
-  <img src="docs/images/snowfield_scene_rtk.jpg" width="48%" alt="室外自然积雪实车场景" />
+  <img src="docs/images/robot_front_clean.jpg" width="46.2%" alt="履带扫雪机器人整车外观" />
+  <img src="docs/images/snowfield_scene_rtk.jpg" width="49.8%" alt="室外自然积雪实车场景" />
 </p>
 
 ---
